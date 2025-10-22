@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Property Pro - Professional Real Estate Services & Remote Career Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f9fa" width="1200" height="600"/><path fill="%23e9ecef" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            margin-left: 1rem;
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Services Section */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-card h3 {
+            color: #d63031;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .highlight-email {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Careers Section - Vibrant Design */
+        .careers-intro {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .job-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .highlight-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-item .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-application {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc8 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d3436;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-upload-label {
+            display: block;
+            padding: 1rem;
+            background: white;
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .file-upload:hover .file-upload-label {
+            border-color: #764ba2;
+            background: #f8f9fa;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="logo">🏠 THE PROPERTY PRO</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#careers">Careers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to The Property Pro</h1>
+            <p>Your trusted partner in buying, selling, and renting homes across the United States</p>
+            <p><strong>🏡 Now Hiring: Work-From-Home Opportunities Available!</strong></p>
+            <a href="#services" class="btn">Explore Our Services</a>
+            <a href="#careers" class="btn btn-secondary">View Remote Jobs</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <section id="about">
+            <h2>About The Property Pro</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                The Property Pro is a professional property agent with years of experience in the industry. 
+                I specialize in helping clients buy, sell, and rent homes in the US. My goal is to provide 
+                exceptional service and help my clients achieve their desired house. Whether you're a 
+                first-time homebuyer or a seasoned investor, I have the knowledge and expertise to guide 
+                you through the process and help you make informed decisions.
+            </p>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <div style="display: inline-block; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1rem 2rem; border-radius: 25px;">
+                    <strong>🌟 Serving Clients Across the United States 🌟</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <h2>Our Real Estate Services</h2>
+            <div class="services">
+                <div class="service-card">
+                    <div class="icon">🏠</div>
+                    <h3>Buying Homes</h3>
+                    <p>Find your dream home with our expert guidance. We help you navigate the complex buying process with ease and confidence.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">💰</div>
+                    <h3>Selling Homes</h3>
+                    <p>Get the best value for your property. We use proven marketing strategies to sell your home quickly and at the right price.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🔑</div>
+                    <h3>Rental Services</h3>
+                    <p>Whether you're looking to rent or need help managing rental properties, we've got you covered with comprehensive solutions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">📊</div>
+                    <h3>Market Analysis</h3>
+                    <p>Get comprehensive market insights and property valuations to make informed real estate decisions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏡</div>
+                    <h3>Investment Properties</h3>
+                    <p>Discover profitable investment opportunities with our expert analysis and strategic guidance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🤝</div>
+                    <h3>First-Time Buyers</h3>
+                    <p>Specialized support for first-time homebuyers to make the process smooth, stress-free, and enjoyable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact The Property Pro</h2>
+            
+            <div class="highlight-email">
+                <h3>📧 Preferred Contact Method</h3>
+                <p style="font-size: 1.5rem; margin: 1rem 0;">
+                    <strong>thepropertyproagent@gmail.com</strong>
+                </p>
+                <p>✅ <strong>For fastest response, please reach out via email only</strong></p>
+                <p>📧 I respond to all inquiries within 24 hours</p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>📍 Service Area</h3>
+                    <p><strong>United States</strong></p>
+                    <p>Multiple States Covered</p>
+                    <p>🇺🇸 Nationwide Real Estate Services</p>
+                </div>
+                <div class="contact-card">
+                    <h3>⏰ Response Time</h3>
+                    <p><strong>24 Hours</strong></p>
+                    <p>Monday - Friday</p>
+                    <p>Weekend inquiries answered Monday</p>
+                </div>
+                <div class="contact-card">
+                    <h3>🌟 Experience</h3>
+                    <p><strong>Years of Expertise</strong></p>
+                    <p>Professional Property Agent</p>
+                    <p>Trusted by Clients Nationwide</p>
+                </div>
+                <div class="contact-card">
+                    <h3>💼 Specialization</h3>
+                    <p><strong>Buy • Sell • Rent</strong></p>
+                    <p>Residential Properties</p>
+                    <p>First-Time Buyers Welcome</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Careers Section -->
+        <section id="careers">
+            <h2>🚀 Join Our Vibrant Remote Team!</h2>
+            
+            <div class="careers-intro">
+                <h3>✨ Work From Home Opportunity ✨</h3>
+                <p style="font-size: 1.2rem; margin: 1rem 0;">
+                    Are you energetic, personable, and passionate about helping others? 
+                    Join our growing team of remote real estate professionals!
+                </p>
+            </div>
+            
+            <div style="background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">🌟 What We're Looking For:</h3>
+                <div class="job-highlights">
+                    <div class="highlight-item">
+                        <div class="emoji">😊</div>
+                        <h4>Vibrant Personality</h4>
+                        <p>Positive, energetic individuals who love interacting with people</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">💝</div>
+                        <h4>Genuine Desire to Help</h4>
+                        <p>People who truly care about making a difference in clients' lives</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">🏠</div>
+                        <h4>Real Estate Interest</h4>
+                        <p>Passion for homes, properties, and helping people find their dream space</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="emoji">💻</div>
+                        <h4>Tech-Savvy</h4>
+                        <p>Comfortable working from home with phone, email, and chat communications</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #ffeaa7, #fab1a0); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <h3 style="color: #2d3436; margin-bottom: 1rem;">💼 Remote Position Details:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin: 1rem 0; font-size: 1.1rem;">🏡 <strong>100% Work From Home</strong> - No commute required!</li>
+                    <li style="margin: 1rem 0; font-size: 1.1rem;">📞 <strong>Flexible Communication</strong> - Phone, email, and chat support</li>
+                    <li style="margin: 1rem 0; font-size: 1.1rem;">🕒 <strong>Flexible Hours</strong> - Work-life balance prioritized</li>
+                    <li style="margin: 1rem 0; font-size: 1.1rem;">📈 <strong>Growth Opportunities</strong> - Advance your career in real estate</li>
+                    <li style="margin: 1rem 0; font-size: 1.1rem;">🎓 <strong>Training Provided</strong> - We'll teach you everything you need to know</li>
+                </ul>
+            </div>
+            
+            <div class="job-application">
+                <h3>📝 Submit Your Application</h3>
+                <p style="margin-bottom: 1.5rem;">Ready to join our dynamic team? Fill out the form below and tell us why you'd be perfect for this role!</p>
+                
+                <form action="https://formsubmit.co/thepropertyproagent@gmail.com" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="_subject" value="New Job Application - The Property Pro">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_autoresponse" value="Thank you for your application! We'll review it and get back to you within 48 hours. - The Property Pro Team">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="position">Position Interest *</label>
+                        <select id="position" name="position" required>
+                            <option value="">Select Role</option>
+                            <option value="customer-service-rep">Customer Service Representative</option>
+                            <option value="property-consultant">Property Consultant</option>
+                            <option value="client-coordinator">Client Coordinator</option>
+                            <option value="administrative-assistant">Administrative Assistant</option>
+                            <option value="marketing-support">Marketing Support</option>
+                            <option value="general-application">General Application</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Previous Experience</label>
+                        <select id="experience" name="experience">
+                            <option value="">Select Experience Level</option>
+                            <option value="none">No Experience - Entry Level</option>
+                            <option value="1-2">1-2 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5+">5+ years</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personality">Tell us about your personality and why you'd be great for this role: *</label>
+                        <textarea id="personality" name="personality" placeholder="Share what makes you vibrant, energetic, and passionate about helping others..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="work-from-home">Why do you want to work from home?</label>
+                        <textarea id="work-from-home" name="work_from_home" placeholder="Tell us about your home office setup and why remote work appeals to you..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">When can you start? *</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select Availability</option>
+                            <option value="immediately">Immediately</option>
+                            <option value="1-week">Within 1 week</option>
+                            <option value="2-weeks">Within 2 weeks</option>
+                            <option value="1-month">Within 1 month</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resume">Upload Resume (PDF, DOC, DOCX) *</label>
+                        <div class="file-upload">
+                            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                            <label for="resume" class="file-upload-label">
+                                📎 Click here to upload your resume
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cover-letter">Upload Cover Letter (Optional)</label>
+                        <div class="file-upload">
+                            <input type="file" id="cover-letter" name="cover_letter" accept=".pdf,.doc,.docx">
+                            <label for="cover-letter" class="file-upload-label">
+                                📎 Click here to upload your cover letter
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer; font-size: 1.2rem; padding: 1.2rem;">
+                        🚀 Submit Application
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 The Property Pro. All rights reserved.</p>
+        <p>🏠 Professional Real Estate Services • 💼 Remote Career Opportunities • 🇺🇸 Serving Clients Nationwide</p>
+        <p>📧 thepropertyproagent@gmail.com</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // File upload label update
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function(e) {
+                const fileName = e.target.files[0]?.name || 'Click here to upload your file';
+                const label = e.target.nextElementSibling;
+                label.textContent = '📎 ' + fileName;
+            });
+        });
+
+        // Form validation with vibrant feedback
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    isValid = false;
+                    field.style.borderColor = '#e17055';
+                    field.style.boxShadow = '0 0 10px rgba(225, 112, 85, 0.3)';
+                } else {
+                    field.style.borderColor = '#00b894';
+                    field.style.boxShadow = '0 0 10px rgba(0, 184, 148, 0.3)';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('🌟 Please fill in all required fields to complete your application!');
+            } else {
+                // Show success message
+                alert('🎉 Thank you for your application! We\'ll review it and get back to you within 48 hours. Good luck!');
+            }
+        });
+
+        // Add some vibrant animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
